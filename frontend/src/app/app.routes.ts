@@ -37,8 +37,7 @@ export const routes: Routes = [
     {
         path: 'my-plants',
         loadComponent: () =>
-            import('./pages/user-plants-new/user-plants-new').then((m) => m.UserPlantsNew),
-        canActivate: [authGuard]
+            import('./pages/user-plants-new/user-plants-new').then((m) => m.UserPlantsNew)
     },
     {
         path: 'place/:id',

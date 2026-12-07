@@ -5,13 +5,14 @@ import { PlantedDto } from '../../models/planted.interface';
 import { PlaceDto } from '../../models/place.interface';
 import { ImageDiseasePrediction } from "../../components/image-disease-prediction/image-disease-prediction";
 import { AddUpdatePlaceModal } from "../../components/add-update-place-modal/add-update-place-modal";
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { PlantGroupService } from '../../services/plant-group.service';
 import { PlantGroupDto } from '../../models/plant-group.interface';
 import { AddEditGroupModal } from "../../components/add-edit-group-modal/add-edit-group-modal";
 import { PLANT_STATUS_MAP, PlantStatusCategory } from '../../enums/plant-status.constants';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-user-plants-new',
@@ -23,6 +24,8 @@ export class UserPlantsNew implements OnInit, OnDestroy {
   private plantedService = inject(PlantedService);
   private placeService = inject(PlaceService);
   private plantGroupService = inject(PlantGroupService);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   userPlants = signal<PlantedDto[]>([]);
   places = signal<PlaceDto[]>([]);
@@ -43,7 +46,16 @@ export class UserPlantsNew implements OnInit, OnDestroy {
     //this.placeService.loadCountries();
   }
 
+  redirectIfUnauthenticated(){
+    if (!this.authService.isAuthenticated()){
+      this.router.navigate(['/login']);
+      return;
+    }
+  }
+
   toggleAddPlaceModal(){
+    this.redirectIfUnauthenticated();
+
     this.isAddPlaceOpen.update(val => !val);
 
     if (this.isAddPlaceOpen()) {
@@ -54,6 +66,7 @@ export class UserPlantsNew implements OnInit, OnDestroy {
   }
 
   toggleAddGroupModal(){
+    this.redirectIfUnauthenticated();
     this.isAddGroupOpen.update(val => !val);
 
     if (this.isAddGroupOpen()) {

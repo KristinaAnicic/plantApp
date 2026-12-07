@@ -181,6 +181,11 @@ export class Plant implements OnInit {
   }
 
   toggleAddPlantedModal(){
+    if (!this.authService.isAuthenticated()){
+      this.router.navigate(['/login']);
+      return;
+    }
+
     this.isAddPlantedModalOpen.update(val => !val);
 
     if (this.isAddPlantedModalOpen()) {

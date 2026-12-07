@@ -1,12 +1,11 @@
 <div class="px-5 sm:px-10 py-5 relative pb-10">
     @if(plant()){
-        @if(authService.isAuthenticated()){
-            <div class="z-40 fixed bottom-5 right-30 rounded-full w-8 h-8 m-0 p-0">
-                <button (click)="toggleAddPlantedModal()" class="px-5 whitespace-nowrap text-base mx-auto rounded-lg hover:bg-green-800/90 text-white bg-green-900/90 border-1 shadow-md shadow-green-900/30 border-green-900 px-3 py-2 cursor-pointer">
-                    {{"plantDetails.add" | translate }}
-                </button>
-            </div>
-        }
+        <div class="z-40 fixed bottom-5 right-25 lg:right-30 rounded-full w-8 h-8 m-0 p-0">
+            <button (click)="toggleAddPlantedModal()" class="px-5 whitespace-nowrap text-base mx-auto rounded-lg hover:bg-green-800/90 text-white bg-green-900 border-1 shadow-md shadow-green-900/30 border-green-900 px-3 py-2 cursor-pointer">
+                {{"plantDetails.add" | translate }}
+            </button>
+        </div>
+        
         <div class="flex flex-col lg:flex-row gap-x-5 gap-y-3">
             <!-- Left side -->
             <div class="flex flex-col lg:w-sm gap-y-3 mx-auto">
@@ -111,7 +110,7 @@
                                         [style.webkit-mask]="'url(' + detail.icon + ') no-repeat center / contain'">
                                     </div>
                                     <div class="flex flex-wrap items-baseline gap-x-2">
-                                        <p class="font-semibold text-base">{{ detail.label }}:</p>
+                                        <p class="font-semibold text-base capitalize">{{ detail.label }}:</p>
                                         <p class="text-sm">{{ detail.value }}</p>
                                     </div>                            
                                 </div>
@@ -127,7 +126,7 @@
                                         [style.webkit-mask]="'url(' + detail.icon + ') no-repeat center / contain'">
                                     </div>
                                     <div class="flex flex-wrap items-baseline gap-x-2">
-                                        <p class="font-semibold text-base">{{ detail.label }}:</p>
+                                        <p class="font-semibold text-base capitalize">{{ detail.label }}:</p>
                                         <p class="text-sm">{{ detail.value }}</p>
                                     </div>                            
                                 </div>
@@ -177,7 +176,7 @@
                                     [style.webkit-mask]="'url(' + condition.icon + ') no-repeat center / contain'">
                                 </div>
                                 <div class="items-baseline gap-x-2">
-                                    <p class="font-semibold text-base">{{ condition.label }}</p>
+                                    <p class="font-semibold text-base capitalize">{{ condition.label }}</p>
                                     <p class="text-sm">{{ condition.value }}</p>
                                 </div>                            
                             </div>

@@ -25,7 +25,7 @@
                     <svg class="w-6 h-6 text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/>
                     </svg>  
-                    <h2 class="font-semibold text-base text-gray-400 capitalize text-center">{{"myPlants.addLocation" | translate }}</h2>                  
+                    <h2 class="font-medium text-base text-gray-400 capitalize text-center">{{"myPlants.addLocation" | translate }}</h2>                  
                 </div>            
             </div>
             @for (place of places(); track $index){
@@ -101,7 +101,7 @@
     <div>
         <div class="flex items-center pb-3 justify-between">
             <h2 class="text-2xl font-semibold">{{"myPlants.allPlants" | translate }}</h2>
-            <div [routerLink]="['']" class="text-base bg-green-800 hover:bg-green-800/70 text-white px-4 rounded-lg py-2 px-2 cursor-pointer">+ {{"plantDetails.add" | translate }}</div>
+            <div [routerLink]="['/plants']" class="text-base bg-green-800 hover:bg-green-800/70 text-white px-4 rounded-lg py-2 px-2 cursor-pointer">+ {{"plantDetails.add" | translate }}</div>
         </div>
     
     <div class="relative flex flex-col w-full max-h-150 overflow-scroll text-gray-700 bg-white shadow-md rounded-xl bg-clip-border">
@@ -151,7 +151,7 @@
                         </div>
                         <h2 class="text-base">{{"myPlants.noPlants" | translate }}</h2>
                         <p class="text-md text-gray-400 pb-3">{{"myPlants.noPlantsSubText" | translate }}</p>
-                        <div [routerLink]="['']" class="text-base w-fit mx-auto bg-green-800 hover:bg-green-800/70 text-white px-4 rounded-lg py-2 px-2 cursor-pointer">+ {{"plantDetails.add" | translate }}</div>
+                        <div [routerLink]="['/plants']" class="text-base w-fit mx-auto bg-green-800 hover:bg-green-800/70 text-white px-4 rounded-lg py-2 px-2 cursor-pointer">+ {{"plantDetails.add" | translate }}</div>
                     </td>
                 </tr>
             }
