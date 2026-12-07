@@ -1,6 +1,6 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit, signal } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
-import { Router, RouterLink } from "@angular/router";
+import { Router, RouterLink, RouterLinkActive } from "@angular/router";
 import { ReminderService } from '../../services/reminder.service';
 import { ReminderDto } from '../../models/reminder.interface';
 import { DatePipe } from '@angular/common';
@@ -9,7 +9,7 @@ import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, DatePipe, TranslateModule],
+  imports: [RouterLink, DatePipe, TranslateModule, RouterLinkActive],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -56,10 +56,17 @@ export class NavbarComponent implements OnInit {
 
   toggleMenu() {
     this.isMobileMenuOpen.update(val => !val);
+    if(this.isMobileMenuOpen()){
+      document.body.classList.add("overflow-hidden");
+    }
+    else{
+      document.body.classList.remove("overflow-hidden");
+    }
   }
 
   closeMenu() {
     this.isMobileMenuOpen.set(false);
+    document.body.classList.remove("overflow-hidden");
   }
 
   signOut(){   

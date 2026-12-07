@@ -3,19 +3,29 @@
         <div class="relative flex h-16 items-center justify-between">
         <div class="flex items-center md:hidden">
             <!-- Mobile menu button-->
-            <button type="button" (click)="toggleMenu()" class="relative inline-flex items-center justify-center rounded-md p-2 text-green-900 focus:outline-2 focus:-outline-offset-1 focus:outline-green-900">
+            <button type="button" (click)="toggleMenu()" class="relative size-10 inline-flex items-center justify-center rounded-md p-2">
             <span class="absolute -inset-0.5"></span>
             <span class="sr-only">Open main menu</span>
-            @if (!isMobileMenuOpen()) {
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+            
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" 
+                class="absolute inset-0 m-auto size-6 transition-all duration-200 ease-in-out"
+                [class.opacity-100]="!isMobileMenuOpen()"
+                [class.opacity-0]="isMobileMenuOpen()"
+                [class.rotate-0]="!isMobileMenuOpen()"
+                [class.-rotate-90]="isMobileMenuOpen()">
                 <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            }
-            @else{
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+            
+            
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" 
+                class="absolute inset-0 m-auto size-6 transition-all duration-200 ease-in-out"
+                [class.opacity-100]="isMobileMenuOpen()"
+                [class.opacity-0]="!isMobileMenuOpen()"
+                [class.rotate-0]="isMobileMenuOpen()"
+                [class.rotate-90]="!isMobileMenuOpen()">
                 <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            }
+            
             </button>
         </div>
         <div class="flex flex-1 text-center md:items-stretch justify-start">
@@ -24,18 +34,18 @@
             </div>
             <div class="hidden md:ml-6 md:flex sm:flex-1 md:justify-center">
                 <div class="flex space-x-4 items-stretch">
-                    <div class="py-2 border-b-3 border-transparent hover:border-b-2 hover:border-green-900">
-                        <a href="/plants" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:font-semibold">{{"navigationBar.plants" | translate }}</a>
+                    <div class="py-2">
+                        <a href="/plants" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:text-green-600">{{"navigationBar.plants" | translate }}</a>
                     </div>                 
-                    <div class="py-2 border-b-3 border-transparent hover:border-b-2 hover:border-green-900">
-                        <a href="/trade" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:font-semibold">{{"navigationBar.trade" | translate }}</a>
-                    </div>  
-                    @if(authService.isAuthenticated()) {
-                    <div class="py-2 border-b-3 border-transparent hover:border-b-2 hover:border-green-900">
-                        <a href="/my-plants" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:font-semibold">{{"navigationBar.myPlants" | translate }}</a>
+                    <div class="py-2">
+                        <a href="/trade" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:text-green-600">{{"navigationBar.trade" | translate }}</a>
+                    </div>            
+                    <div class="py-2">
+                        <a href="/my-plants" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:text-green-600">{{"navigationBar.myPlants" | translate }}</a>
                     </div>
-                    <div class="py-2 border-b-3 border-transparent hover:border-b-2 hover:border-green-900">
-                        <a href="/my-analytics" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:font-semibold">{{"navigationBar.analytics" | translate }}</a>
+                    @if(authService.isAuthenticated()) {
+                    <div class="py-2">
+                        <a href="/my-analytics" class="h-full p-2 flex items-center justify-center rounded-md px-3 text-base font-medium text-green-900 hover:text-green-600">{{"navigationBar.analytics" | translate }}</a>
                     </div>  
                     }                         
                 </div>
@@ -43,8 +53,8 @@
         </div>
         <div class="absolute inset-y-0 right-0 flex items-center pr-2 md:static md:inset-auto md:ml-6 md:pr-0">  
             <div class="relative inline-block text-left mr-2">
-                <button (click)="isLangOpen.set(!isLangOpen())" class="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-300 bg-white hover:bg-gray-50 cursor-pointer">
-                    {{ languageService.getCurrentLanguage() === 'en' ? ('ENGLISH' | translate) : ('CROATIAN' | translate) }}
+                <button (click)="isLangOpen.set(!isLangOpen())" class="flex items-center gap-1 px-3 py-2 cursor-pointer">
+                    {{ languageService.getCurrentLanguage() === 'en' ? ('EN' | translate) : ('HR' | translate) }}
                     <svg class="w-4 h-4 transition-transform duration-200"
                         [class.rotate-180]="isLangOpen()"
                         xmlns="http://www.w3.org/2000/svg"
@@ -55,13 +65,13 @@
                 </button>
 
                 @if (isLangOpen()) {
-                    <div class="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
-                        <button (click)="changeLang('en')" class="w-full text-left px-4 py-2 hover:bg-gray-100">
-                            {{'ENGLISH' | translate}}
+                    <div class="absolute right-0 mt-1 w-20 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+                        <button (click)="changeLang('en')" class="w-full cursor-pointer text-center px-4 py-2 hover:bg-gray-100">
+                            {{'EN' | translate}}
                         </button>
 
-                        <button (click)="changeLang('hr')"class="w-full text-left px-4 py-2 hover:bg-gray-100">
-                            {{ 'CROATIAN' | translate }}
+                        <button (click)="changeLang('hr')"class="w-full cursor-pointer text-center px-4 py-2 hover:bg-gray-100">
+                            {{ 'HR' | translate }}
                         </button>
                     </div>
                 }
@@ -126,18 +136,43 @@
         </div>
     </div>
 
-    @if (isMobileMenuOpen()) {
-    <div id="mobile-menu" class="block">
-        <div class="space-y-0 px-2 pt-2 pb-3">
-        <a href="/plants" (click)="closeMenu()" aria-current="page" class="block rounded-md bg-green-900 px-3 py-2 text-base font-medium text-white">{{"navigationBar.plants" | translate }}</a>
-        <a href="/trade" (click)="closeMenu()" class="block rounded-md px-3 py-2 text-base font-medium text-green-900 hover:bg-[#b4c0b5] hover:text-green-950">{{"navigationBar.trade" | translate }}</a>
-        @if(authService.isAuthenticated()){
-            <a href="/my-plants" (click)="closeMenu()" class="block rounded-md px-3 py-2 text-base font-medium text-green-900 hover:bg-[#b4c0b5] hover:text-green-950">{{"navigationBar.myPlants" | translate }}</a>
-            <a href="/my-analytics" (click)="closeMenu()" class="block rounded-md px-3 py-2 text-base font-medium text-green-900 hover:bg-[#b4c0b5] hover:text-green-950">{{"navigationBar.analytics" | translate }}</a>
-        }    
+    
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-70 top-15 transition-all duration-200 ease-out"
+        [class.-translate-x-full]="!isMobileMenuOpen()"
+        [class.translate-x-0]="isMobileMenuOpen()"
+        [class.invisible]="!isMobileMenuOpen()"
+        [class.delay-300]="!isMobileMenuOpen()"
+        [class.delay-0]="isMobileMenuOpen()">
+        <div class="space-y-0 px-2">
+            <a
+                routerLink="/plants"
+                routerLinkActive="!text-green-600 !font-medium"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()" aria-current="page" 
+                class="block border-b-2 border-gray-200 px-3 py-4 text-lg font-medium">{{"navigationBar.plants" | translate }}</a>
+            <a
+                routerLink="/trade"
+                routerLinkActive="!text-green-600 !font-medium"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()" 
+                class="block border-b-2 border-gray-200 px-3 py-4 text-lg font-medium hover:bg-[#b4c0b5] hover:text-green-950">{{"navigationBar.trade" | translate }}</a>
+                <a
+                    routerLink="/my-plants"
+                    routerLinkActive="!text-green-600 !font-medium"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="closeMenu()" 
+                    class="block border-b-2 border-gray-200 px-3 py-4 text-lg font-medium hover:bg-[#b4c0b5] hover:text-green-950">{{"navigationBar.myPlants" | translate }}</a>
+            @if(authService.isAuthenticated()){   
+                <a
+                    routerLink="/my-analytics"
+                    routerLinkActive="!text-green-600 !font-medium"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="closeMenu()" 
+                    class="block border-b-2 border-gray-200 px-3 py-4 text-lg font-medium hover:bg-[#b4c0b5] hover:text-green-950">{{"navigationBar.analytics" | translate }}</a>
+            }    
+        </div>
     </div>
-    </div>
-    }
+    
 </nav>
 
 @if (isLoginOpen) {
