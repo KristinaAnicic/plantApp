@@ -47,7 +47,9 @@
 
     "plantCatalog": {
         "find": "Find your plant",
-        "add": "Add Plant"
+        "add": "Add Plant",
+        "database": "Botanical Database",
+        "lowMaintenance": "Low maintenance only"
     },
 
     "actions": {

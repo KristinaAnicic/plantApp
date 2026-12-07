@@ -1,83 +1,133 @@
-<div class="flex flex-col w-full px-5 sm:px-10">
-    <div class="flex flex-row-reverse items-center justify-between sm:gap-5 pt-3">      
-        <button (click)="toggleIdentifyPlantModal()" class="items-center border border-gray-400 py-2 px-1 sm:px-3 rounded-lg hover:bg-green-800/12 cursor-pointer">
-            {{ 'identifyPlant.identifyPlant' | translate }}
-        </button>
-        <h2 class="font-bold text-2xl">{{"plantCatalog.find" | translate }}</h2>
-    </div>
-    
-    <div class="w-full flex justify-between items-center gap-x-2 py-2">
-        <div class="w-full max-w-md py-2">
-            <app-search-component (searchTriggered)="search($event)" [currentText]="currentSearchTerm()"></app-search-component>
-        </div>
-        @if (authService.isAdmin()) {
-        <div class="items-center">
-            <button (click)="addNewPlantClick()" type="button" class="bg-green-900 text-white cursor-pointer font-medium rounded-lg text-xs px-5 py-2 sm:py-3 focus:outline-none">{{"plantCatalog.add" | translate }}</button>
-        </div>
-        }
-    </div>
+<div class="w-full px-5 sm:px-10 pt-5 pb-10 lg:pb-0">
+    <h2 class="font-bold text-3xl pb-5">{{"plantCatalog.database" | translate }}</h2>
+    <div class="flex flex-col lg:flex-row gap-5">
+        <div class="lg:min-w-88 lg:max-w-[30%] lg:sticky lg:top-5 lg:px-1 lg:self-start lg:max-h-[calc(100vh-2.5rem)] lg:overflow-y-auto"> 
+            <div class="flex gap-3 lg:flex-row flex-col lg:gap-1">
+                @if (authService.isAdmin()) {
+                    <div class="items-center flex-1 w-full">
+                        <button (click)="addNewPlantClick()" type="button" class="bg-green-900 text-white cursor-pointer font-medium rounded-lg text-xs px-5 py-4 focus:outline-none w-full">{{"plantCatalog.add" | translate }}</button>
+                    </div>
+                }
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-3 justify-center">      
-        @if(isLoading()){
-            @for (plant of [].constructor(25); track $index){
-                <div class="mx-auto w-full shadow-lg shadow-gray-400/50 rounded-2xl overflow-hidden cursor-pointe">
-                    <div class="size-10 animate-pulse bg-gray-200 h-54 sm:h-48 w-full overflow-hidden rounded-t-xl bg-gray-100 flex-shrink-0"></div>
-                    <div class="flex flex-col animate-pulse space-x-4">                       
-                        <div class="flex flex-col p-3 h-full animate-pulse">          
-                            <div class="my-2 flex flex-col">
-                                <div class="h-5 bg-gray-200 rounded"></div>
-                                <div class="mt-2 h-16 pt-3 mb-2 bg-gray-200 rounded"></div>
-                            </div>                  
-                            <div class="flex gap-x-1 border-t border-gray-200 pt-2 justify-end">
-                                <div class="h-5 w-24 bg-gray-200 rounded"></div>
+                <button (click)="toggleIdentifyPlantModal()" 
+                    class="z-20 fixed lg:static bottom-2 right-5 bg-green-900 text-white w-auto px-8
+                    items-center lg:flex-1 lg:w-full lg:border lg:border-gray-400 lg:bg-transparent lg:text-black py-3 lg:px-1 sm:px-3 rounded-lg hover:bg-green-800/20 cursor-pointer">
+                    {{ 'identifyPlant.identifyPlant' | translate }}
+                </button>
+            </div>
+
+            <div class="flex lg:flex-col pt-2 items-center">    
+                <div class="w-full py-2">
+                    <app-search-component (searchTriggered)="search($event)" [currentText]="currentSearchTerm()"></app-search-component>
+                </div>
+                <div class="lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" 
+                        class="size-13 p-3 text-gray-500" (click)="toggleFilter()">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 13.5V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 9.75V10.5" />
+                    </svg>
+                </div>
+            </div>
+        
+            <div class="hidden lg:flex min-w-[20%]"> 
+                <app-filter-plants 
+                    [filter]="filter()"
+                    [multiReference]="multiReference()"
+                    (filterChange)="filter.set($event)">
+                </app-filter-plants>
+            </div>
+        </div>
+
+        <div class="w-full">
+            <div class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-5 gap-2 gap-y-3 sm:gap-3 justify-center">      
+                @if(isLoading()){
+                    @for (plant of [].constructor(25); track $index){
+                        <div class="mx-auto w-full shadow-lg shadow-gray-400/50 rounded-2xl overflow-hidden cursor-pointer">
+                            <div class="size-10 animate-pulse bg-gray-200 h-54 sm:h-48 w-full overflow-hidden rounded-t-xl bg-gray-100 flex-shrink-0"></div>
+                            <div class="flex flex-col animate-pulse space-x-4">                       
+                                <div class="flex flex-col p-3 h-full animate-pulse">          
+                                    <div class="my-2 flex flex-col">
+                                        <div class="h-5 bg-gray-200 rounded"></div>
+                                        <div class="mt-2 h-16 pt-3 mb-2 bg-gray-200 rounded"></div>
+                                    </div>                  
+                                    <div class="flex gap-x-1 border-t border-gray-200 pt-2 justify-end">
+                                        <div class="h-5 w-24 bg-gray-200 rounded"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            }
-        }
-        @else{
-            @for (plant of plants(); track plant.plantId){
-                <div [routerLink]="['/plant', plant.plantId]" class="bg-white flex flex-col transition hover:scale-102 shadow-lg shadow-green-900/50 rounded-2xl overflow-hidden cursor-pointer">
-                    
-                    <div class="h-54 sm:h-48 w-full overflow-hidden rounded-t-xl bg-gray-100 flex-shrink-0 content-center">
-                        @if (plant.image) {
-                            <img [src]="plant.image" (error)="plant.image = 'assets/icons/placeholder.svg'" class="w-full h-full object-cover"/>
-                        } @else {
-                            <!--<svg class="w-16 h-16 text-gray-400 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>-->
-                            <svg class="lucide lucide-sprout-icon lucide-sprout w-16 h-16 text-gray-400 mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/>
-                            </svg>
-                        }
-                    </div>           
-                    
-                    <div class="flex flex-col p-3 h-full justify-between">          
-                        <div class="my-2 flex-grow flex-1 flex-col items-center justify-center">
-                            <h2 class="font-bold text-green-900 leading-tight capitalize">{{plant.botanicalName}}</h2>
-                            <h2 class="text-sm italic text-gray-500 mt-1 capitalize">{{plant.commonName}}</h2>
-                            <p class="text-sm text-gray-700 mt-1 line-clamp-3 pt-3 mb-2">{{plant.entityDescription}}</p>
-                        </div>
-                        
-                        <div class="flex justify-end items-center gap-x-1 border-t border-gray-200 pt-2">
-                            <a href="/plant/{{plant.plantId}}" class="font-semibold text-sm text-green-900 opacity-75">{{"common.viewDetails" | translate }}</a>
-                            <svg class="w-4 h-5 translate-y-0.5 text-green-900 opacity-75" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="m14.523 18.787s4.501-4.505 6.255-6.26c.146-.146.219-.338.219-.53s-.073-.383-.219-.53c-1.753-1.754-6.255-6.258-6.255-6.258-.144-.145-.334-.217-.524-.217-.193 0-.385.074-.532.221-.293.292-.295.766-.004 1.056l4.978 4.978h-14.692c-.414 0-.75.336-.75.75s.336.75.75.75h14.692l-4.979 4.979c-.289.289-.286.762.006 1.054.148.148.341.222.533.222.19 0 .378-.072.522-.215z" fill="currentColor" fill-rule="nonzero"/>
-                            </svg>
-                        </div>
-                    </div>
-                    
-                </div>
-            }
-        }
-    </div>
+                    }
+                }
+                @else{
+                    @for (plant of plants(); track plant.plantId){
+                        <a [routerLink]="['/plant', plant.plantId]" class="bg-white flex flex-col transition hover:scale-102 shadow-lg shadow-green-900/50 rounded-2xl overflow-hidden cursor-pointer">
+                            
+                            <div class="h-54 sm:h-48 w-full overflow-hidden rounded-t-xl bg-gray-100 flex-shrink-0 content-center">
+                                @if (plant.image) {
+                                    <img [src]="plant.image" (error)="plant.image = 'assets/icons/placeholder.svg'" class="w-full h-full object-cover"/>
+                                } @else {
+                                    <!--<svg class="w-16 h-16 text-gray-400 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>-->
+                                    <svg class="lucide lucide-sprout-icon lucide-sprout w-16 h-16 text-gray-400 mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/>
+                                    </svg>
+                                }
+                            </div>           
+                            
+                            <div class="flex flex-col p-3 h-full justify-between">          
+                                <div class="my-2 flex-grow flex-1 flex-col items-center justify-center">
+                                    <h2 class="font-bold text-green-900 leading-tight capitalize">{{plant.botanicalName}}</h2>
+                                    <h2 class="text-sm italic text-gray-500 mt-1 capitalize">{{plant.commonName}}</h2>
+                                    <p class="text-sm text-gray-700 mt-1 line-clamp-3 pt-3">{{plant.entityDescription}}</p>
+                                </div>
+                                
+                                <!--<div class="flex justify-end items-center gap-x-1 border-t border-gray-200 pt-2">
+                                    <a href="/plant/{{plant.plantId}}" class="font-semibold text-sm text-green-900 opacity-75">{{"common.viewDetails" | translate }}</a>
+                                    <svg class="w-4 h-5 translate-y-0.5 text-green-900 opacity-75" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="m14.523 18.787s4.501-4.505 6.255-6.26c.146-.146.219-.338.219-.53s-.073-.383-.219-.53c-1.753-1.754-6.255-6.258-6.255-6.258-.144-.145-.334-.217-.524-.217-.193 0-.385.074-.532.221-.293.292-.295.766-.004 1.056l4.978 4.978h-14.692c-.414 0-.75.336-.75.75s.336.75.75.75h14.692l-4.979 4.979c-.289.289-.286.762.006 1.054.148.148.341.222.533.222.19 0 .378-.072.522-.215z" fill="currentColor" fill-rule="nonzero"/>
+                                    </svg>
+                                </div>-->
+                            </div>
+                            
+                        </a>
+                    }
+                }
+            </div>
 
-    <div class="flex justify-center pt-5">
-        <app-pagination [currentPage]="currentPage()" [totalPages]="totalPages()" (newPage)="nextPage($event)"></app-pagination>
+            <div class="flex justify-center pt-5">
+                <app-pagination [currentPage]="currentPage()" [totalPages]="totalPages()" (newPage)="nextPage($event)"></app-pagination>
+            </div>
+        </div>
     </div>
 </div>
 
+<div class="fixed inset-0 top-30 z-50 bg-white shadow-[0_-5px_8px_rgba(0,0,0,0.1)] rounded-xl
+            transition-all duration-300 ease-out"
+        [class.translate-y-full]="!isFilterOpen()"
+        [class.translate-y-0]="isFilterOpen()"
+        [class.invisible]="!isFilterOpen()"
+        [class.delay-300]="!isFilterOpen()"
+        [class.delay-0]="isFilterOpen()">
+    <div class="w-full text-right border-b border-gray-200">
+            <button (click)="toggleFilter()" type="button" 
+                class="text-body bg-transparent hover:bg-neutral-tertiary rounded-base w-12 h-12 inline-flex justify-center items-center cursor-pointer " data-modal-hide="authentication-modal">
+                <svg class="w-8 h-8 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+                <span class="sr-only">Close modal</span>
+            </button>
+        </div>
+    <div class="z-50 h-full max-h-full overflow-y-auto w-full bg-white pb-30 shadow-lg pt-3">
+        
+        <app-filter-plants 
+            [filter]="filter()"
+            [multiReference]="multiReference()"
+            (filterChange)="filter.set($event)">
+        </app-filter-plants>
+    </div>
+
+    <div class="px-2 py-3 fixed w-full inset-shadow-md bottom-0 left-0 bg-white shadow-[0_-5px_10px_rgba(0,0,0,0.2)]">
+        <button class="p-3 w-full border rounded-full text-base bg-green-900 text-white font-medium">Confirm</button>
+    </div>
+</div>
 
 @if (isIdentifyPlantModalOpen()) {
     <div class="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm transition-opacity w-full" (click)="toggleIdentifyPlantModal()">

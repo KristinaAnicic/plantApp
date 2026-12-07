@@ -1,0 +1,52 @@
+<div class="flex flex-col gap-2 w-full"> 
+    <div class="flex justify-between p-3 bg-white lg:border border-gray-200 rounded-lg lg:shadow-sm w-full">
+        <p class="uppercase font-medium">{{ "plantCatalog.lowMaintenance" | translate}}</p>
+        <div class="relative inline-block lg:w-11 h-5">
+            <input 
+                #lowMaintenanceCheckbox
+                [checked]="filter().isLowMaintenance" 
+                (change)="updateLowMaintenance(lowMaintenanceCheckbox.checked)" id="switch-component" type="checkbox" class="peer appearance-none w-11 h-6 bg-gray-300 rounded-full checked:bg-green-900 cursor-pointer transition-colors duration-300" />
+            <label for="switch-component" class="absolute top-0 left-0 w-6 h-6 bg-white rounded-full border border-slate-300 shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-slate-800 cursor-pointer">
+            </label>
+        </div>
+    </div>
+
+    <div class="justify-between p-3 bg-white lg:border border-gray-200 rounded-lg lg:shadow-sm">
+        <p class="uppercase font-medium">{{"plantDetails.season" | translate }}</p>
+        <div id="season" class="flex flex-wrap gap-2 pt-2">
+            @for(season of multiReference()?.seasons; track season.id){                           
+                <button type="button" (click)="onCheckBoxChange('seasons', season.id)"
+                        [class]="isSelected('seasons', season.id) ? 'bg-green-900 text-white border border-green-800 font-medium' : 'text-gray-800 border border-gray-300'"
+                        class="px-3 py-1.5 flex items-center gap-2 rounded-lg cursor-pointer text-sm">
+                        {{ season.name }}
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="justify-between p-3 bg-white lg:border border-gray-200 rounded-lg lg:shadow-sm">
+        <p class="uppercase font-medium">{{"plantDetails.soil" | translate }}</p>
+        <div id="soil" class="flex flex-wrap gap-2 pt-2">
+            @for(soil of multiReference()?.soilTypes; track soil.id){                           
+                <button type="button" (click)="onCheckBoxChange('soilType', soil.id)"
+                        [class]="isSelected('soilType', soil.id) ? 'bg-green-900 text-white border border-green-800 font-medium' : 'text-gray-800 border border-gray-300'"
+                        class="px-3 py-1.5 flex items-center gap-2 rounded-lg cursor-pointer text-sm">
+                        {{ soil.name }}
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="justify-between p-3 bg-white lg:border border-gray-200 rounded-lg lg:shadow-sm">
+        <p class="uppercase font-medium">{{"plantDetails.habit" | translate }}</p>
+        <div id="habit" class="grid grid-cols-2 gap-2 pt-2">
+            @for(habit of multiReference()?.habits; track habit.id){                           
+                <button type="button" (click)="onCheckBoxChange('habits', habit.id)"
+                        [class]="isSelected('habits', habit.id) ? 'bg-green-900 text-white border border-green-800 font-medium' : 'text-gray-800 border border-gray-300'"
+                        class="px-3 py-1.5 flex items-center gap-2 rounded-lg cursor-pointer text-sm">
+                        {{ habit.name }}
+                </button>
+            }
+        </div>
+    </div>
+</div>

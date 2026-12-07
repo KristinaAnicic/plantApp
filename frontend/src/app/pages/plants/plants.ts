@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal, ViewEncapsulation } from '@angular/core';
+import { Component, computed, effect, inject, OnInit, signal, ViewEncapsulation } from '@angular/core';
 import { PlantDto } from '../../models/plant.interface';
 import { PlantService } from '../../services/plant.service';
 import { SearchComponent } from "../../components/search-component/search-component";
@@ -10,10 +10,13 @@ import { AuthService } from '../../services/auth.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { IdentifyPlantModal } from "../../components/identify-plant-modal/identify-plant-modal";
 import { NotificationService } from '../../services/notification.service';
+import { ManyPlantAttributesDto } from '../../models/category.interface';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { FilterPlants } from "../../components/filter-plants/filter-plants";
 
 @Component({
   selector: 'app-plants',
-  imports: [SearchComponent, RouterLink, Pagination, TranslateModule, IdentifyPlantModal],
+  imports: [SearchComponent, RouterLink, Pagination, TranslateModule, IdentifyPlantModal, FilterPlants],
   encapsulation: ViewEncapsulation.None,
   templateUrl: './plants.html',
   styleUrl: './plants.css',
@@ -29,12 +32,25 @@ export class Plants implements OnInit {
   total = signal(0);
   currentPage = signal(1);
   isLoading = signal(true);
-  filter: PlantFilterDto = {};
+  isFilterOpen = signal(false);
+  filter = signal<PlantFilterDto>({});
+  showLowMaintenanceOnly = signal(false);
+  multiReference = signal<ManyPlantAttributesDto | null>(null);
+  //selectedSoilFilter = signal<number[]>([]);
 
   private searchSubject = new Subject<string>();
   currentSearchTerm = signal<string>('');
 
   isIdentifyPlantModalOpen = signal(false);
+
+  constructor(){
+    toObservable(this.filter).pipe(
+      switchMap(filter => this.service.getAllPlantsFiltered(filter))
+    ).subscribe(response => {
+        this.plants.set(response.items);
+        this.total.set(response.total);
+    });
+  }
 
   ngOnInit(): void {
     this.route.queryParams.pipe(
@@ -43,7 +59,10 @@ export class Plants implements OnInit {
         const searchTerm = params['search'] || '';
         
         this.currentSearchTerm.set(searchTerm);
-        this.filter.name = searchTerm;
+        this.filter.update(current => ({
+            ...current,
+            name: searchTerm
+        }));
         this.currentPage.set(page);
 
         return this.loadData(searchTerm, page);
@@ -70,6 +89,9 @@ export class Plants implements OnInit {
         queryParamsHandling: 'merge'
       });
     })
+
+    this.service.getMultiReferenceCategroies()
+      .subscribe((response) => this.multiReference.set(response));
   }
 
   search(searchString: string) {
@@ -81,13 +103,13 @@ export class Plants implements OnInit {
   })
   
   loadData(searchString: string, page?: number): Observable<any>{
-    this.filter.name = searchString;
+    this.filter().name = searchString;
 
-    const request$ =searchString.trim() === '' 
+    /*const request$ = searchString.trim() === '' 
       ? this.service.getAllPlants(page) 
-      : this.service.getAllPlantsFiltered(this.filter, page);
+      : this.service.getAllPlantsFiltered(this.filter(), page);*/
 
-    return request$.pipe(
+    return this.service.getAllPlantsFiltered(this.filter(), page).pipe(
       catchError(err => {
         console.log("Error:", err)
         return of({ items: [], total: 0});
@@ -111,6 +133,16 @@ export class Plants implements OnInit {
     this.isIdentifyPlantModalOpen.update(val => !val);
 
     if (this.isIdentifyPlantModalOpen()) {
+      document.body.classList.add('overflow-hidden');
+    } else {
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+
+  toggleFilter(){
+    this.isFilterOpen.update(val => !val);
+
+    if (this.isFilterOpen()) {
       document.body.classList.add('overflow-hidden');
     } else {
       document.body.classList.remove('overflow-hidden');

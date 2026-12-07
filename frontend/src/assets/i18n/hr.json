@@ -47,7 +47,9 @@
 
     "plantCatalog": {
         "find": "Pronađi svoju biljku",
-        "add": "Dodaj biljku"
+        "add": "Dodaj biljku",
+        "database": "Baza biljaka",
+        "lowMaintenance":"Samo lako održive"
     },
 
     "actions": {

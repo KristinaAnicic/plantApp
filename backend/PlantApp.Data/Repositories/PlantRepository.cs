@@ -11,12 +11,19 @@ public class PlantRepository(AppDbContext context) : Repository<Plant>(context),
     private const int pageSize = 25;
     public async Task<(int, List<Plant>)> GetPlantsFiltered(FilterByDto filter, int page)
     {
+        filter.IsLowMaintenance = filter.IsLowMaintenance == false ? null : filter.IsLowMaintenance;
+        filter.IsDroughtResistant = filter.IsDroughtResistant == false ? null : filter.IsDroughtResistant;
+        filter.Habits = filter.Habits?.Count > 0 ? filter.Habits : null;
+        filter.SoilType = filter.SoilType?.Count > 0 ? filter.SoilType : null;
+        filter.Seasons = filter.Seasons?.Count > 0 ? filter.Seasons : null;
+
         var query = dbSet.Where(p =>
             p.DeletedAt == null &&
             (filter.IsLowMaintenance == null || p.IsLowMaintenance == filter.IsLowMaintenance) &&
             (filter.IsDroughtResistant == null || p.IsDroughtResistant == filter.IsDroughtResistant) &&
             (filter.Habits == null || p.Habits.Any(h => filter.Habits.Contains(h.Id))) &&
             (filter.SoilType == null || p.SoilTypes.Any(s => filter.SoilType.Contains(s.Id))) &&
+            (filter.Seasons == null || p.Seasons.Any(s => filter.Seasons.Contains(s.Id))) &&
             (filter.Spread == null || p.SpreadTypeId == filter.Spread) &&
             (filter.Height == null || p.HeightTypeId == filter.Height) &&
             (filter.TimeToFullHeight == null || p.TimeToFullHeightId == filter.TimeToFullHeight) &&
@@ -42,9 +49,8 @@ public class PlantRepository(AppDbContext context) : Repository<Plant>(context),
         else
         {
             query = query
-                .OrderByDescending(p => p.Images.Any(i => i.Url != null && i.Url != ""))
-                .ThenBy(p => p.SynonymParentPlantId != null)
-                .ThenBy(p => p.CommonName)
+                .OrderBy(p => p.SynonymParentPlantId != null)
+                .ThenByDescending(p => p.Images.Count())
                 .ThenBy(p => p.Id);
         }
 

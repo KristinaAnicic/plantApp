@@ -8,6 +8,7 @@ export interface PlantFilterDto {
     height?: number;
     timeToFullHeight?: number;
     exposure?: number;
+    seasons?: number[];
 }
 
 export interface PlantExchangeFilterDto {
