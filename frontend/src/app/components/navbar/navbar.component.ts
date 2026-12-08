@@ -3,13 +3,13 @@ import { AuthService } from '../../services/auth.service';
 import { Router, RouterLink, RouterLinkActive } from "@angular/router";
 import { ReminderService } from '../../services/reminder.service';
 import { ReminderDto } from '../../models/reminder.interface';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, DatePipe, TranslateModule, RouterLinkActive],
+  imports: [RouterLink, DatePipe, TranslateModule, RouterLinkActive, NgClass],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

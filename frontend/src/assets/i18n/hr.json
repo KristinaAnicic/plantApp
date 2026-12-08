@@ -49,7 +49,8 @@
         "find": "Pronađi svoju biljku",
         "add": "Dodaj biljku",
         "database": "Baza biljaka",
-        "lowMaintenance":"Samo lako održive"
+        "lowMaintenance":"Samo lako održive",
+        "confirm": "Potvrdi"
     },
 
     "actions": {

@@ -13,10 +13,11 @@ import { NotificationService } from '../../services/notification.service';
 import { ManyPlantAttributesDto } from '../../models/category.interface';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { FilterPlants } from "../../components/filter-plants/filter-plants";
+import { NgClass } from "@angular/common";
 
 @Component({
   selector: 'app-plants',
-  imports: [SearchComponent, RouterLink, Pagination, TranslateModule, IdentifyPlantModal, FilterPlants],
+  imports: [SearchComponent, RouterLink, Pagination, TranslateModule, IdentifyPlantModal, FilterPlants, NgClass],
   encapsulation: ViewEncapsulation.None,
   templateUrl: './plants.html',
   styleUrl: './plants.css',
