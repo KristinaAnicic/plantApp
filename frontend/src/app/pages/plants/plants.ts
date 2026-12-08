@@ -36,6 +36,7 @@ export class Plants implements OnInit {
   filter = signal<PlantFilterDto>({});
   showLowMaintenanceOnly = signal(false);
   multiReference = signal<ManyPlantAttributesDto | null>(null);
+  isInitialized = signal(false);
   //selectedSoilFilter = signal<number[]>([]);
 
   private searchSubject = new Subject<string>();
@@ -92,6 +93,12 @@ export class Plants implements OnInit {
 
     this.service.getMultiReferenceCategroies()
       .subscribe((response) => this.multiReference.set(response));
+  }
+
+  ngAfterViewInit() {
+    requestAnimationFrame(() => {
+      this.isInitialized.set(true);
+    });
   }
 
   search(searchString: string) {

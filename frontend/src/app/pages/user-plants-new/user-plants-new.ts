@@ -46,15 +46,16 @@ export class UserPlantsNew implements OnInit, OnDestroy {
     //this.placeService.loadCountries();
   }
 
-  redirectIfUnauthenticated(){
+  redirectIfUnauthenticated(): boolean{
     if (!this.authService.isAuthenticated()){
       this.router.navigate(['/login']);
-      return;
+      return true;
     }
+    return false;
   }
 
   toggleAddPlaceModal(){
-    this.redirectIfUnauthenticated();
+    if (this.redirectIfUnauthenticated()) return;
 
     this.isAddPlaceOpen.update(val => !val);
 
@@ -66,7 +67,7 @@ export class UserPlantsNew implements OnInit, OnDestroy {
   }
 
   toggleAddGroupModal(){
-    this.redirectIfUnauthenticated();
+    if (this.redirectIfUnauthenticated()) return;
     this.isAddGroupOpen.update(val => !val);
 
     if (this.isAddGroupOpen()) {

@@ -28,10 +28,17 @@ export class NavbarComponent implements OnInit {
   showReminders = signal(false);
   currentLang = signal<'en' | 'hr'>('en');
   isLangOpen = signal(false);
+  isInitialized = signal(false);
 
   ngOnInit(): void {
     console.log('Trenutni jezik:', this.languageService.getCurrentLanguage());
     this.loadPendingReminders();
+  }
+
+  ngAfterViewInit() {
+    requestAnimationFrame(() => {
+      this.isInitialized.set(true);
+    });
   }
 
   loadPendingReminders(){
@@ -80,9 +87,6 @@ export class NavbarComponent implements OnInit {
         this.isUserMenuOpen.set(false);
       }
     });  
-  }
-  redirectToHome() {
-    this.router.navigate(['/']);
   }
 
   changeLang(lang: string) {
