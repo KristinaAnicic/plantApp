@@ -226,13 +226,13 @@ public static class MapToDTOHelper
         {
             Id = reminder.Id,
             PlantedId = reminder.PlantedId,
-            ReminderType = reminder.ReminderType.MapReferenceToDto(),
+            ReminderType = reminder.ReminderType?.MapReferenceToDto(),
             NextDueDate = reminder.NextDueDate,
             OriginalDueDate = reminder.OriginalDueDate,
             Note = reminder.Note,
-            PlantedName = reminder.Planted.Name ?? reminder.Planted.Plant?.CommonName ?? reminder.Planted.Plant?.BotanicalName,
+            PlantedName = reminder.Planted?.Name ?? reminder.Planted?.Plant?.CommonName ?? reminder.Planted?.Plant?.BotanicalName,
             //Frequency = $"every {reminder.FrequencyNum} {reminder.FrequencyType.Name}"
-            FrequencyType = reminder.FrequencyType.MapReferenceToDto(),
+            FrequencyType = reminder.FrequencyType?.MapReferenceToDto(),
             FrequencyNum = reminder.FrequencyNum,
             IsLate = (reminder.NextDueDate - DateTime.UtcNow).TotalDays < 0
         };

@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Logging;
-using PlantApp.Domain.Dtos.Plant;
 using PlantApp.Domain.Dtos.Planted;
 using PlantApp.Domain.Dtos.PlantPlace;
 using PlantApp.Domain.Interfaces;
@@ -10,7 +9,6 @@ using PlantApp.Domain.Models.Interfaces;
 using PlantApp.Domain.Utils;
 using PlantApp.Domain.Utils.Exceptions;
 using PlantBackend.ExceptionHandlers;
-using System.Numerics;
 
 namespace PlantApp.Domain.Services.Data;
 
@@ -170,7 +168,7 @@ public class PlantedService(
             planted.DateOfDeath = DateOnly.FromDateTime(DateTime.UtcNow);
         }
 
-            await repository.AddAsync(planted);
+        await repository.AddAsync(planted);
         logger.LogInformation("Planted plant added. User {UserId}, Place {PlaceId}", CurrentUserId, dto.PlaceId);
         return null;
     }
@@ -210,7 +208,7 @@ public class PlantedService(
             existingPlanted.DateOfDeath = null;
         }
 
-            dto.MapUpsertPlantedDtoToPlanted(existingPlanted);
+        dto.MapUpsertPlantedDtoToPlanted(existingPlanted);
 
         if (dto.Images != null && dto.Images.Any())
         {
