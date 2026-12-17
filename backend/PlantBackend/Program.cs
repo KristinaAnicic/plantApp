@@ -177,12 +177,15 @@ if (app.Environment.IsDevelopment())
 
 using (var scope = app.Services.CreateScope())
 {
-    var services = scope.ServiceProvider;
-    var seeder = services.GetRequiredService<SeedCsvDataService>();
-    await seeder.SeedData();
+    if (!app.Environment.IsEnvironment("Testing"))
+    {
+        var services = scope.ServiceProvider;
+        var seeder = services.GetRequiredService<SeedCsvDataService>();
+        await seeder.SeedData();
 
-    var seedTemp = services.GetRequiredService<SeedTemporaryDataService>();
-    await seedTemp.SeedAllData();
+        var seedTemp = services.GetRequiredService<SeedTemporaryDataService>();
+        await seedTemp.SeedAllData();
+    }
 
     //await seeder.SeedPlantAttributeData();
 }
